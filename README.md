@@ -10,8 +10,8 @@ player chat channel, and each one can be switched on or off.
 Playername : 【募集】オーメン 白 赤 コ @2 テルください
 [EN] Playername : [Recruiting] Omen WHM RDM COR @2 please send a tell
 
-Seller : 売ります 50万ギル 応相談 テルで
-[EN] Seller : Selling 500k gil negotiable by tell
+Seller : 売ります アレキサンドライト 1個50万ギル 応相談 テルで
+[EN] Seller : Selling Alexandrite 1 pc 500k gil negotiable by tell
 ```
 
 ## Install
