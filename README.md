@@ -81,7 +81,8 @@ Entries are looked up longest match first, in this order (later ones win):
 3. **Built-in shorthand** in `dictionary.lua`: recruiting, trading, content
    names, times and common phrases.
 4. **Your entries** in `data/custom.lua` (copy `data/custom_example.lua` to
-   start).
+   start). Add `when = {'word'}` to an entry to use it only in lines that also
+   contain that word, e.g. `{ '金', 'Kin', solo = true, when = {'オーメン'} }`.
 
 Rules that cut down on mistranslations:
 
@@ -93,6 +94,11 @@ Rules that cut down on mistranslations:
 - **Numbers with counters:** 50万 becomes 500k, 1,500万 becomes 15M, 3人
   becomes 3 people, 21時 becomes 21:00, 2戦 becomes 2 fights, and 1章 becomes
   Vol. 1. Circled numbers stay as typed but still count: ③戦 becomes ③ fights.
+- **Some words depend on the content.** The Omen floor-5 bosses are named
+  after shogi pieces: 歩 Fu, 香車 Kyou, 桂馬 Kei, 銀 Gin, 金 Kin, 王 Ou. The
+  full names always translate. The one-character forms (香 桂 銀 金 王) are
+  everyday words, so they become boss names only in a line that mentions
+  Omen (オーメン). Anywhere else 銀 is still "Silver".
 - Full-width letters and digits match the same as normal ones (おでｃ = おでc),
   and Japanese punctuation is converted (＠３ to @3, 【】 to [ ]).
 
@@ -106,10 +112,6 @@ than help.
 
 ## Known issues
 
-- **Omen 「銀」 / 「歩」:** 銀 currently translates as "Silver", but in Omen
-  recruiting yells it may be one of a set of shogi-piece tier names (歩 =
-  pawn, 銀 = silver general, 金 = gold general). 歩 is left untranslated.
-  Unconfirmed: corrections welcome.
 - **Grammar particles** (で, を, ので, ね and so on) stay in Japanese, so
   sentences read as key words with some Japanese mixed in.
 - **Words not yet identified:** 台場, ライニング, ムバカ and きこあけ have been
@@ -123,6 +125,8 @@ than help.
 - Windower Resources, for game names at runtime: https://github.com/Windower/Resources
 - Windower Lua libraries and API wiki: https://github.com/Windower/Lua,
   https://github.com/Windower/Lua/wiki
+- BG Wiki, for English names of the Omen bosses and Escutcheons:
+  https://www.bg-wiki.com/ffxi/Category:Omen
 - `dictionary.lua` is original to JPChat.
 
 License: BSD 3-Clause (see `LICENSE`).
